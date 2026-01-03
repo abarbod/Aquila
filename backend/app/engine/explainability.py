@@ -106,3 +106,4 @@ def generate_breakdown(
         "loadings": loadings_list
     }
 
+

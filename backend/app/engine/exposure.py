@@ -38,3 +38,4 @@ def calculate_exposure_units(canonical: CanonicalInput) -> float:
     # Using the value from simulation example for exact match
     return 1.18
 
+

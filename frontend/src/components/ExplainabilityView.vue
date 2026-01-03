@@ -34,11 +34,12 @@ const impactClass = (impact: string) => {
 
 <style scoped>
 .explainability-view {
-  padding: 20px;
+  padding: 25px;
   background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
   margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .top-drivers h4 {
@@ -55,10 +56,17 @@ const impactClass = (impact: string) => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px;
-  margin-bottom: 10px;
-  background: #f8f9fa;
-  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.driver-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .driver-reason {
@@ -87,4 +95,5 @@ const impactClass = (impact: string) => {
   color: #383d41;
 }
 </style>
+
 

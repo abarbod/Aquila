@@ -47,3 +47,4 @@ def make_underwriting_decision(
     # Default: APPROVE
     return "APPROVE"
 
+

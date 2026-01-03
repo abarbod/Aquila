@@ -15,10 +15,8 @@
         <tbody>
           <tr v-for="(factor, index) in breakdown.frequency_factors" :key="index">
             <td>{{ factor.name }}</td>
-            <td v-if="factor.value !== undefined">{{ factor.value.toFixed(3) }}</td>
-            <td v-else>-</td>
-            <td v-if="factor.multiplier !== undefined">{{ factor.multiplier.toFixed(3) }}</td>
-            <td v-else>-</td>
+            <td>{{ formatNumber(factor.value) }}</td>
+            <td>{{ formatNumber(factor.multiplier) }}</td>
           </tr>
         </tbody>
       </table>
@@ -37,10 +35,8 @@
         <tbody>
           <tr v-for="(factor, index) in breakdown.severity_factors" :key="index">
             <td>{{ factor.name }}</td>
-            <td v-if="factor.value !== undefined">{{ factor.value.toLocaleString() }}</td>
-            <td v-else>-</td>
-            <td v-if="factor.multiplier !== undefined">{{ factor.multiplier.toFixed(3) }}</td>
-            <td v-else>-</td>
+            <td>{{ formatCurrency(factor.value) }}</td>
+            <td>{{ formatNumber(factor.multiplier) }}</td>
           </tr>
         </tbody>
       </table>
@@ -58,7 +54,7 @@
         <tbody>
           <tr v-for="(loading, index) in breakdown.loadings" :key="index">
             <td>{{ loading.name }}</td>
-            <td>{{ loading.amount.toLocaleString() }}</td>
+            <td>{{ formatCurrency(loading.amount) }}</td>
           </tr>
         </tbody>
       </table>
@@ -69,18 +65,42 @@
 <script setup lang="ts">
 import type { Breakdown } from '../types/quote'
 
-defineProps<{
+const props = defineProps<{
   breakdown: Breakdown
 }>()
+
+// Helper function to safely format numbers
+const formatNumber = (value: number | null | undefined, decimals: number = 3): string => {
+  if (value === null || value === undefined) {
+    return '-'
+  }
+  const num = Number(value)
+  if (isNaN(num)) {
+    return '-'
+  }
+  return num.toFixed(decimals)
+}
+
+const formatCurrency = (value: number | null | undefined): string => {
+  if (value === null || value === undefined) {
+    return '-'
+  }
+  const num = Number(value)
+  if (isNaN(num)) {
+    return '-'
+  }
+  return num.toLocaleString()
+}
 </script>
 
 <style scoped>
 .breakdown-view {
-  padding: 20px;
+  padding: 25px;
   background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
   margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .breakdown-section {
@@ -102,7 +122,8 @@ table {
 }
 
 thead {
-  background: #f8f9fa;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
 }
 
 th, td {
@@ -116,4 +137,5 @@ th {
   color: #333;
 }
 </style>
+
 

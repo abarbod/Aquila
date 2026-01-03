@@ -117,3 +117,4 @@ def calculate_claim_intensity(
         total += calculate_claim_contribution(claim, quote_date, decay_lambda)
     return total
 
+

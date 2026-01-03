@@ -11,23 +11,23 @@
     <div class="quote-summary">
       <div class="summary-item">
         <label>Premium</label>
-        <value>{{ quote.premium.toLocaleString() }} {{ quote.currency }}</value>
+        <div class="value">{{ Number(quote.premium).toLocaleString() }} {{ quote.currency }}</div>
       </div>
       <div class="summary-item">
         <label>Technical Premium</label>
-        <value>{{ quote.technical_premium.toLocaleString() }} {{ quote.currency }}</value>
+        <div class="value">{{ Number(quote.technical_premium).toLocaleString() }} {{ quote.currency }}</div>
       </div>
       <div class="summary-item">
         <label>Expected Loss</label>
-        <value>{{ quote.expected_loss.toLocaleString() }} {{ quote.currency }}</value>
+        <div class="value">{{ Number(quote.expected_loss).toLocaleString() }} {{ quote.currency }}</div>
       </div>
       <div class="summary-item">
         <label>Frequency</label>
-        <value>{{ quote.frequency.toFixed(3) }} claims/year</value>
+        <div class="value">{{ Number(quote.frequency).toFixed(3) }} claims/year</div>
       </div>
       <div class="summary-item">
         <label>Severity</label>
-        <value>{{ quote.severity.toLocaleString() }} {{ quote.currency }}</value>
+        <div class="value">{{ Number(quote.severity).toLocaleString() }} {{ quote.currency }}</div>
       </div>
     </div>
   </div>
@@ -35,7 +35,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { QuoteResponse, Decision } from '../types/quote'
+import type { QuoteResponse } from '../types/quote'
 
 const props = defineProps<{
   quote: QuoteResponse
@@ -53,9 +53,12 @@ const decisionClass = computed(() => {
 
 <style scoped>
 .quote-result {
-  max-width: 800px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .quote-header {
@@ -63,9 +66,10 @@ const decisionClass = computed(() => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 30px;
-  padding: 15px;
-  background: #f8f9fa;
-  border-radius: 8px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  border: 2px solid #dee2e6;
 }
 
 .quote-id {
@@ -97,16 +101,23 @@ const decisionClass = computed(() => {
 
 .quote-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
   margin-bottom: 30px;
 }
 
 .summary-item {
-  padding: 15px;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  padding: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.summary-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  border-color: #007bff;
 }
 
 .summary-item label {
@@ -116,11 +127,12 @@ const decisionClass = computed(() => {
   margin-bottom: 8px;
 }
 
-.summary-item value {
+.summary-item .value {
   display: block;
   font-size: 1.5em;
   font-weight: bold;
   color: #333;
 }
 </style>
+
 

@@ -58,3 +58,4 @@ def downgrade() -> None:
     op.drop_index(op.f('ix_rate_books_version'), table_name='rate_books')
     op.drop_table('rate_books')
 
+

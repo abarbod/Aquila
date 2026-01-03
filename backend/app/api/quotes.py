@@ -177,8 +177,8 @@ async def create_quote(request: QuoteRequest, db: Session = Depends(get_db)):
             quote_id=quote_id,
             input_hash=input_hash,
             quote_hash=quote_hash,
-            request_json=request.model_dump(),
-            response_json=response.model_dump(),
+            request_json=request.model_dump(mode='json'),  # Convert dates/enums to JSON-serializable
+            response_json=response.model_dump(mode='json'),  # Convert dates/enums to JSON-serializable
             rate_book_version=request.context.rate_book_version
         )
         db.add(audit_log)

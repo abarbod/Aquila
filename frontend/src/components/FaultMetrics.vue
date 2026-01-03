@@ -4,23 +4,23 @@
     <div class="metrics-grid">
       <div class="metric-item">
         <label>Driver AFR (60m)</label>
-        <div class="metric-value">{{ metrics.driver_afr_60m.toFixed(3) }}</div>
+        <div class="metric-value">{{ Number(metrics.driver_afr_60m).toFixed(3) }}</div>
         <div class="metric-bar">
-          <div class="metric-fill" :style="{ width: (metrics.driver_afr_60m * 100) + '%' }"></div>
+          <div class="metric-fill" :style="{ width: (Number(metrics.driver_afr_60m) * 100) + '%' }"></div>
         </div>
       </div>
       <div class="metric-item">
         <label>Vehicle AFR (60m)</label>
-        <div class="metric-value">{{ metrics.vehicle_afr_60m.toFixed(3) }}</div>
+        <div class="metric-value">{{ Number(metrics.vehicle_afr_60m).toFixed(3) }}</div>
         <div class="metric-bar">
-          <div class="metric-fill" :style="{ width: (metrics.vehicle_afr_60m * 100) + '%' }"></div>
+          <div class="metric-fill" :style="{ width: (Number(metrics.vehicle_afr_60m) * 100) + '%' }"></div>
         </div>
       </div>
       <div class="metric-item">
         <label>Interaction AFR (60m)</label>
-        <div class="metric-value">{{ metrics.interaction_afr_60m.toFixed(3) }}</div>
+        <div class="metric-value">{{ Number(metrics.interaction_afr_60m).toFixed(3) }}</div>
         <div class="metric-bar">
-          <div class="metric-fill" :style="{ width: (metrics.interaction_afr_60m * 100) + '%' }"></div>
+          <div class="metric-fill" :style="{ width: (Number(metrics.interaction_afr_60m) * 100) + '%' }"></div>
         </div>
       </div>
     </div>
@@ -37,11 +37,12 @@ defineProps<{
 
 <style scoped>
 .fault-metrics {
-  padding: 20px;
+  padding: 25px;
   background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
   margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .metrics-grid {
@@ -51,9 +52,16 @@ defineProps<{
 }
 
 .metric-item {
-  padding: 15px;
-  background: #f8f9fa;
-  border-radius: 8px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  border: 2px solid #dee2e6;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.metric-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
 }
 
 .metric-item label {
@@ -83,4 +91,5 @@ defineProps<{
   transition: width 0.3s ease;
 }
 </style>
+
 

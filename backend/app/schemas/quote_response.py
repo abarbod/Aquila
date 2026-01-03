@@ -79,3 +79,4 @@ class QuoteResponse(BaseModel):
     quote_hash: str
     explainability_level: Literal["FULL"] = "FULL"
 
+

@@ -67,6 +67,8 @@ class VehicleInput(BaseModel):
     acquisition_state: AcquisitionState
     buy_ym: str = Field(pattern=r"^\d{4}-\d{2}$")
     registration_ym: str = Field(pattern=r"^\d{4}-\d{2}$")
+    
+    model_config = {"protected_namespaces": ()}  # Allow 'model_code' field name
 
 
 class PolicyInput(BaseModel):
@@ -94,4 +96,5 @@ class QuoteRequest(BaseModel):
     vehicle: VehicleInput
     policy: PolicyInput
     claims: List[ClaimInput] = Field(default_factory=list)
+
 

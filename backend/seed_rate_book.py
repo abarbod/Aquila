@@ -2,6 +2,7 @@
 import sys
 from datetime import datetime
 from sqlalchemy.exc import OperationalError
+from sqlalchemy import text
 from app.database import SessionLocal, engine
 from app.models.database import RateBook, Base
 from app.config.rate_book_loader import get_default_rate_book_parameters
@@ -12,7 +13,7 @@ def seed_rate_book():
     try:
         # Test connection first
         with engine.connect() as conn:
-            conn.execute("SELECT 1")
+            conn.execute(text("SELECT 1"))
     except OperationalError as e:
         print("=" * 60)
         print("ERROR: Cannot connect to PostgreSQL database")

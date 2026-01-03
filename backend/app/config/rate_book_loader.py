@@ -83,3 +83,4 @@ def get_vehicle_profile(model_code: str) -> Dict[str, Any]:
     vehicle_intel = load_vehicle_intelligence()
     return vehicle_intel.get(model_code, vehicle_intel.get("DEFAULT", {}))
 
+
