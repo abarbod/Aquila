@@ -1,0 +1,19 @@
+{
+  "TOYOTA_CAMRY_2021": {
+    "safety_index": 0.88,
+    "repair_cost_index": 0.65,
+    "theft_index": 0.40,
+    "performance_index": 0.55,
+    "base_frequency_factor": 1.05,
+    "base_severity_factor": 0.92
+  },
+  "DEFAULT": {
+    "safety_index": 1.0,
+    "repair_cost_index": 1.0,
+    "theft_index": 1.0,
+    "performance_index": 1.0,
+    "base_frequency_factor": 1.0,
+    "base_severity_factor": 1.0
+  }
+}
+
